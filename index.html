@@ -1,0 +1,785 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatter!</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap"
+    rel="stylesheet"
+  />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            chatterGreen: '#00D949',
+            chatterGreenAlt: '#00C853',
+            figmaWhiteGrid: '#FFFBFD',
+            figmaBlushSection: '#FDE4EC',
+            pinkGridLine: '#F6DCE6',
+            pinkBubbleSoft: '#FCD5E3',
+            pinkBubbleHero: '#F9C4D6',
+            pinkHot: '#F48FB1',
+            pinkRose: '#EC6BA0',
+            pinkText: '#E84C88',
+            pinkDeep: '#D63C78',
+          },
+          fontFamily: {
+            sans: ['Poppins', 'sans-serif'],
+            display: ['Poppins', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    /* Alternating #FFFBFD graph-grid background */
+    .bg-graph-grid {
+      background-color: #FFFBFD;
+      background-image:
+        linear-gradient(to right, #F6DCE6 1px, transparent 1px),
+        linear-gradient(to bottom, #F6DCE6 1px, transparent 1px);
+      background-size: 36px 36px;
+    }
+
+    /* Alternating #FDE4EC solid blush pink background */
+    .bg-solid-blush {
+      background-color: #FDE4EC;
+    }
+
+    /* Flat speech bubble tails */
+    .tail-br {
+      position: relative;
+    }
+    .tail-br::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      right: 32px;
+      width: 26px;
+      height: 18px;
+      background: inherit;
+      clip-path: polygon(0 0, 100% 0, 88% 100%);
+    }
+
+    .tail-bl {
+      position: relative;
+    }
+    .tail-bl::after {
+      content: '';
+      position: absolute;
+      bottom: -14px;
+      left: 32px;
+      width: 26px;
+      height: 18px;
+      background: inherit;
+      clip-path: polygon(0 0, 100% 0, 12% 100%);
+    }
+
+    /* Subtle flat fade for tab switching */
+    @keyframes simpleFade {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .tab-fade {
+      animation: simpleFade 0.18s ease-out;
+    }
+
+    /* Modal backdrop */
+    .modal-backdrop {
+      background-color: rgba(232, 76, 136, 0.16);
+    }
+  </style>
+</head>
+<body class="bg-graph-grid text-pinkText font-sans antialiased">
+
+  <!-- Centered clean flat Figma frame container -->
+  <div class="w-full max-w-[820px] mx-auto min-h-screen flex flex-col">
+
+    <!-- ================= 1. STICKY MINIMAL TOP BAR ================= -->
+    <header class="sticky top-0 z-40 w-full px-5 sm:px-8 py-4 flex items-center justify-between border-b border-pinkGridLine bg-figmaWhiteGrid/95 backdrop-blur-sm">
+      <a href="#top" class="font-bold text-chatterGreen text-lg sm:text-xl tracking-tight">
+        Chatter
+      </a>
+      <button
+        id="openLoginBtn"
+        type="button"
+        class="text-pinkText text-xs sm:text-sm font-semibold hover:underline cursor-pointer"
+      >
+        Login
+      </button>
+    </header>
+
+    <!-- ================= 2. HERO SECTION (#FFFBFD graph-grid) ================= -->
+    <section id="top" class="bg-graph-grid px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 relative">
+      <div class="relative max-w-[700px] mx-auto">
+
+        <!-- Single seamless flat inline SVG speech bubble overlapping behind the right side / '!' of 'Chatter!' -->
+        <div
+          aria-hidden="true"
+          class="absolute right-0 sm:right-2 -top-4 sm:-top-8 w-[190px] sm:w-[280px] h-auto z-0 pointer-events-none select-none"
+        >
+          <svg
+            viewBox="0 0 280 200"
+            fill="none"
+            xmlns="http://www.w3.org/2000/svg"
+            class="w-full h-auto block"
+          >
+            <!-- Continuous rounded speech bubble path with seamlessly merged bottom-right tail -->
+            <path
+              d="M44 0H236C260.301 0 280 19.6995 280 44V132V196C280 199.139 276.433 200.945 273.9 199.092L224.2 162.7C220.682 160.125 216.434 158.737 212.075 158.737H44C19.6995 158.737 0 139.038 0 114.737V44C0 19.6995 19.6995 0 44 0Z"
+              fill="#FBC2D4"
+            />
+            <!-- Three centered dots -->
+            <circle cx="104" cy="79.5" r="13" fill="#F589AE" />
+            <circle cx="140" cy="79.5" r="13" fill="#F589AE" />
+            <circle cx="176" cy="79.5" r="13" fill="#F589AE" />
+          </svg>
+        </div>
+
+        <!-- Foreground Text (z-10 so 'Chatter!' stays crisp in front of the bubble) -->
+        <div class="relative z-10 max-w-[460px] pt-6 sm:pt-8">
+          <p class="text-pinkText text-xs sm:text-sm font-medium mb-1">Welcome to</p>
+          <h1 class="text-5xl sm:text-[68px] font-extrabold text-chatterGreen leading-none tracking-tight mb-5 -rotate-1 origin-left whitespace-nowrap">
+            Chatter!
+          </h1>
+          <p class="text-pinkText text-xs sm:text-[13px] leading-relaxed mb-6">
+            Learning English is more than just memorizing vocabulary and grammar. It's about expressing your thoughts, sharing ideas, and connecting with people around the world. Chatter! is an interactive learning platform designed to help English learners improve their speaking skills through practical lessons, everyday conversations, and engaging activities.
+          </p>
+          <a
+            href="#learn-section"
+            class="inline-block px-5 py-2 rounded-full bg-chatterGreen text-white font-semibold text-xs sm:text-sm hover:bg-chatterGreenAlt transition-colors"
+          >
+            start learning
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. LEARNING MODULE SECTION (#FDE4EC solid blush) ================= -->
+    <main id="learn-section" class="bg-solid-blush px-5 sm:px-8 py-12 sm:py-14 flex-1">
+      <div class="max-w-[700px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-left leading-tight mb-6">
+          What do you wanna learn<br />today?
+        </h2>
+
+        <!-- 4 Flat Horizontal Pill Tabs -->
+        <div
+          id="tabsContainer"
+          class="flex flex-wrap items-center gap-2 pb-4 mb-8 border-b border-pinkBubbleHero"
+          role="tablist"
+          aria-label="Learning Modules"
+        >
+          <!-- Injected by JS -->
+        </div>
+
+        <!-- Dynamic Lesson Content -->
+        <div id="lessonContent" class="tab-fade">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </main>
+
+    <!-- ================= 4. OUR AI JOURNEY! SECTION (#FFFBFD graph-grid) ================= -->
+    <section id="ai-journey" class="bg-graph-grid px-5 sm:px-8 py-14 sm:py-16">
+      <div class="max-w-[700px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-center mb-10">
+          Our AI Journey!
+        </h2>
+
+        <!-- 2x2 Grid of Slightly Tilted Flat Speech Bubble Cards -->
+        <div id="journeyGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-9 max-w-[660px] mx-auto">
+          <!-- Injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. TIPS & AI APPS TUTORIAL! SECTION (#FDE4EC solid blush) ================= -->
+    <section id="tips-section" class="bg-solid-blush px-5 sm:px-8 py-14 sm:py-16">
+      <div class="max-w-[660px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-center mb-10">
+          Tips & AI Apps Tutorial!
+        </h2>
+
+        <div class="flex flex-col gap-10">
+          <!-- Top Bubble: aligned left, tail on bottom-right -->
+          <div class="w-full sm:w-[88%] self-start tail-br bg-pinkHot text-white rounded-[1.8rem] px-6 py-5 sm:px-7 sm:py-6">
+            <h3 class="font-bold text-sm sm:text-base mb-2">
+              English Speaking Tips:
+            </h3>
+            <ul class="space-y-1.5 text-xs sm:text-[13px] leading-relaxed list-disc list-inside text-white/95">
+              <li>
+                Do 1-minute "monologues" describing what you're doing or summarizing an article you just read; it builds mouth-to-brain speed without an audience.
+              </li>
+              <li>
+                Listen back once for speed/mumbling or once for filler words, not everything at once.
+              </li>
+            </ul>
+          </div>
+
+          <!-- Bottom Bubble: aligned right, tail on bottom-left -->
+          <div class="w-full sm:w-[88%] self-end tail-bl bg-pinkHot text-white rounded-[1.8rem] px-6 py-5 sm:px-7 sm:py-6 text-left sm:text-right">
+            <h3 class="font-bold text-sm sm:text-base mb-2">
+              AI Speaking Buddy Guide:
+            </h3>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-white/95">
+              To get started, simply open and activate its Voice Mode. Tell the AI that you want to practice your English speaking skills. You can choose various topics, such as daily conversations, hobbies, education, travel, or even current issues. AI can ask you questions, respond to your answers, and keep the conversation going just like a real conversation.
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. CLEAN FLAT FOOTER ================= -->
+    <footer class="bg-graph-grid py-6 text-center border-t border-pinkGridLine">
+      <p class="font-bold text-chatterGreen text-sm">Chatter!</p>
+    </footer>
+  </div>
+
+  <!-- ================= MODAL: AI JOURNEY DETAIL ================= -->
+  <div
+    id="journeyModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-figmaWhiteGrid border border-pinkBubbleHero rounded-[1.75rem] max-w-[460px] w-full max-h-[90vh] overflow-y-auto p-6 sm:p-7 relative">
+      <button
+        id="closeJourneyModal"
+        type="button"
+        class="absolute top-4 right-4 w-7 h-7 rounded-full bg-pinkBubbleSoft text-pinkText font-bold text-base flex items-center justify-center hover:bg-pinkBubbleHero cursor-pointer"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <div id="journeyModalContent"></div>
+    </div>
+  </div>
+
+  <!-- ================= MODAL: LOGIN ================= -->
+  <div
+    id="loginModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center modal-backdrop p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="bg-figmaWhiteGrid border border-pinkBubbleHero rounded-[1.75rem] max-w-[340px] w-full p-6 relative">
+      <button
+        id="closeLoginModal"
+        type="button"
+        class="absolute top-4 right-4 w-7 h-7 rounded-full bg-pinkBubbleSoft text-pinkText font-bold text-base flex items-center justify-center hover:bg-pinkBubbleHero cursor-pointer"
+        aria-label="Close"
+      >
+        ×
+      </button>
+      <h3 class="text-xl font-bold text-chatterGreen mb-1">Login</h3>
+      <p class="text-xs text-pinkText mb-4">Sign in to your Chatter! account.</p>
+      <form id="loginForm" class="space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-pinkText mb-1">Email</label>
+          <input
+            type="email"
+            required
+            placeholder="name@example.com"
+            class="w-full px-3.5 py-2 rounded-full bg-white border border-pinkGridLine text-xs text-pinkText focus:outline-none focus:border-chatterGreen"
+          />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-pinkText mb-1">Password</label>
+          <input
+            type="password"
+            required
+            placeholder="••••••••"
+            class="w-full px-3.5 py-2 rounded-full bg-white border border-pinkGridLine text-xs text-pinkText focus:outline-none focus:border-chatterGreen"
+          />
+        </div>
+        <button
+          type="submit"
+          class="w-full py-2 rounded-full bg-chatterGreen text-white font-semibold text-xs hover:bg-chatterGreenAlt transition-colors cursor-pointer"
+        >
+          Login
+        </button>
+      </form>
+      <p id="loginFeedback" class="hidden mt-3 text-center text-xs font-semibold text-chatterGreenAlt"></p>
+    </div>
+  </div>
+
+  <!-- ================= JAVASCRIPT ================= -->
+  <script>
+    const lessons = [
+      {
+        id: '01',
+        tabLabel: '01. Telling Routines',
+        heading: '01. Telling Routines',
+        description:
+          'Telling routines means explaining a sequence of actions you regularly follow—such as waking up, commuting to university, attending lectures, working part-time, and winding down at night. Talking about daily activities uses the Simple Present Tense with adverbs of frequency and time markers to sound natural rather than robotic.',
+        whenToUse:
+          'When introducing your daily life to classmates, explaining class schedules, or discussing study-life balance in small talk and interviews.',
+        type: 'standard',
+        sectionTitle: 'Simple Present + Adverbs of Frequency',
+        formula: 'Subject + (always / usually / often / rarely) + Base Verb',
+        formulaNote:
+          'Adverbs of frequency sit before the main verb (or after "be") to show how consistently an action happens in your weekly routine.',
+        vocabs: [
+          {
+            align: 'right',
+            word: 'Early bird',
+            ipa: '/ˈɜːrli bɜːrd/',
+            def: 'Someone who loves waking up early ("getting up with the sun").',
+            ex: 'I am an early bird, I love to wake up at 5 a.m.',
+          },
+          {
+            align: 'left',
+            word: 'Morning monster',
+            ipa: '/ˈmɔːrnɪŋ ˈmɒnstər/',
+            def: 'Someone who is grumpy or hard to talk to right after waking up.',
+            ex: "Don't ask me any questions before coffee; I'm a total morning monster!",
+          },
+          {
+            align: 'right',
+            word: 'Hit the sack',
+            ipa: '/hɪt ðə sæk/',
+            def: 'Informal way to say "go to bed to sleep".',
+            ex: "I usually hit the sack before 10 p.m. so I don't oversleep.",
+          },
+        ],
+        convoLinkText: 'Talking about morning routines',
+        convoUrl: 'https://drive.google.com/file/d/1R1N3Zpi9cml8Sv4X4Sa1M59mVh4234eX/view',
+      },
+      {
+        id: '02',
+        tabLabel: '02. Describing Objects',
+        heading: '02. Describing Objects',
+        description:
+          'Describing objects means explaining what things look like, where they are located, and how they are arranged in a particular place. You can use expressions such as "there is" and "there are" along with prepositions of place to describe objects in your bedroom, classroom, or other familiar surroundings.',
+        whenToUse:
+          'When describing your bedroom, classroom, or talking about things around you so the listener can clearly picture them.',
+        type: 'standard',
+        sectionTitle: 'There is / There are + Prepositions',
+        formula: 'Subject + Past Verb + (time / place / details)',
+        formulaNote:
+          'Remember: The choice between "there is" and "there are" depends on whether the noun is singular, plural, or non-count.',
+        vocabs: [
+          {
+            align: 'right',
+            word: 'Between',
+            ipa: '/bɪˈtwiːn/',
+            def: 'In the middle of two things.',
+            ex: 'The desk is between the window and the bed.',
+          },
+          {
+            align: 'left',
+            word: 'Under',
+            ipa: '/ˈʌndər/',
+            def: 'Below something.',
+            ex: 'The shoes are under the bed.',
+          },
+          {
+            align: 'right',
+            word: 'Behind',
+            ipa: '/bɪˈhaɪnd/',
+            def: 'At the back of something.',
+            ex: 'The backpack is behind the chair.',
+          },
+        ],
+        convoLinkText: 'Describing objects',
+        convoUrl: 'https://drive.google.com/file/d/10-Tz-dMhAZ4Z6Xjeh9x4VFFw2ro8356O/view',
+      },
+      {
+        id: '03',
+        tabLabel: '03. Dealing with Complaints',
+        heading: '03. Dealing with Complaints',
+        description:
+          'Dealing with complaints is a way of responding with dissatisfaction or responding to someone who has a problem with a product, service, or situation calmly. It is a part of everyday communication that helps people explain and find a solution.',
+        whenToUse:
+          'When we are disappointed or dissatisfied with something—for example when we receive the wrong food at a restaurant, get poor service at a hotel, or buy a product that does not work properly.',
+        type: 'complaints',
+        groups: [
+          {
+            title: '1. COMPLAINS',
+            items: [
+              'I am very dissatisfied with the quality.',
+              'I want to speak to the manager.',
+              'I expected more for...',
+            ],
+          },
+          {
+            title: '2. APOLOGIZING',
+            subgroups: [
+              {
+                label: 'A. Apologizing',
+                items: ['We are very / truly / so sorry...', 'Please forgive me / us (for)...'],
+              },
+              {
+                label: 'B. Asking for details',
+                items: ['Could you give us some more details?', 'So, what exactly is the problem?'],
+              },
+              {
+                label: 'C. Reasons',
+                items: ['We were confused by...', 'The reason for this... was...'],
+              },
+              {
+                label: 'D. Talking about the future action',
+                items: ['We would like to offer you...', 'That will be the last time that happens.'],
+              },
+            ],
+          },
+        ],
+        note: 'When making a complaint, there is no single fixed sentence to use. This varies depending on what we want to say and the situation we are describing.',
+        convoLinkText: 'Dealing with complaints',
+        convoUrl: 'https://drive.google.com/file/d/1aEMaHbemYT1XcVk4JSid25VXwjoWi-5S/view?usp=drivesdk',
+      },
+      {
+        id: '04',
+        tabLabel: '04. Retelling News',
+        heading: '04. Retelling News',
+        description:
+          'Retelling news means explaining a news story again in your own words while keeping the important facts accurate. You can retell news about current events, campus activities, social issues, or international studies.',
+        whenToUse:
+          'When sharing an interesting headline with friends, summarizing an article in a presentation, or discussing current events in a conversation.',
+        type: 'standard',
+        sectionTitle: 'Simple Past + Sequence Markers',
+        formula: 'Subject + Past Verb + (time / place / details)',
+        formulaNote:
+          'Use sequence markers to organize the information clearly: first, then, afterwards, later, finally.',
+        vocabs: [
+          {
+            align: 'right',
+            word: 'Early bird',
+            ipa: '/ˈɜːrli bɜːrd/',
+            def: 'Someone who loves waking up early ("getting up with the sun").',
+            ex: 'I am an early bird, I love to catch the morning news early.',
+          },
+          {
+            align: 'left',
+            word: 'Morning monster',
+            ipa: '/ˈmɔːrnɪŋ ˈmɒnstər/',
+            def: 'Someone who is grumpy or hard to talk to right after waking up.',
+            ex: "Don't ask me to summarize headlines before coffee; I'm a morning monster!",
+          },
+          {
+            align: 'right',
+            word: 'Hit the sack',
+            ipa: '/hɪt ðə sæk/',
+            def: 'Informal way to say "go to bed to sleep".',
+            ex: 'I read the final update and hit the sack around 10 p.m.',
+          },
+        ],
+        convoLinkText: 'Retelling news',
+        convoUrl: 'https://drive.google.com/file/d/10RK6CGls1BvQ1wAB0lyP0cEUgpJ_rVlu/view',
+      },
+    ];
+
+    const members = [
+      {
+        name: 'Debby Maria Wahyunara I',
+        nim: '1232512423102',
+        app: 'ChatGPT',
+        tilt: '-rotate-2',
+        tail: 'tail-br',
+        quote: '"After months using ChatGPT, I realized that..."',
+        experience:
+          'Over the past few months, using ChatGPT completely changed how I practice speaking English. Whenever I felt nervous practicing with classmates, I turned on Voice Mode and started chatting about daily routines, campus life, and random fun topics. It patiently corrected my grammar mistakes and suggested more natural expressions.',
+        reflection:
+          'AI is not a replacement for real human interaction—it is a safe, judgment-free practice buddy! It helped me build confidence, expand my vocabulary, and feel more relaxed when speaking English in front of others.',
+      },
+      {
+        name: 'Kanaya Evelyna Kumara',
+        nim: '1232512423115',
+        app: 'ChatGPT',
+        tilt: 'rotate-2',
+        tail: 'tail-bl',
+        quote: '"Using AI apps to improve my English has..."',
+        experience:
+          'Using AI apps to improve my English has been a super fun journey. I used to overthink every sentence before speaking aloud. By doing 1-minute monologues and asking ChatGPT to summarize my points or suggest better idioms, my mouth-to-brain speed improved noticeably.',
+        reflection:
+          'After practicing with AI, I realized how much easier it is to express my thoughts in English without fear of making mistakes. Consistency for just 10 minutes a day really makes a huge difference.',
+      },
+      {
+        name: "Syaquinna Shafa Ra'afrizal",
+        nim: '1232512423108',
+        app: 'ChatGPT',
+        tilt: '-rotate-1',
+        tail: 'tail-br',
+        quote: '"After months using ChatGPT, it helps me a lot..."',
+        experience:
+          'My biggest challenge in English was dealing with spontaneous conversations and retelling news clearly. With ChatGPT, I practiced roleplaying real-life scenarios like handling customer complaints and describing my room. Instant feedback helped me organize my sentences with sequence markers.',
+        reflection:
+          'I feel much more confident now! AI gave me the flexibility to learn anytime I wanted, at my own pace, making English speaking feel like an everyday habit instead of a stressful exam.',
+      },
+      {
+        name: 'Aqeela Ridha Sidi Zhafran B',
+        nim: '1232512423175',
+        app: 'ChatGPT',
+        tilt: 'rotate-1',
+        tail: 'tail-bl',
+        quote: '"After months using ChatGPT, I realized..."',
+        experience:
+          'Being able to talk out loud with an AI tool made learning English feel interactive and personal. I asked ChatGPT to challenge me with follow-up questions about current events and travel, which trained me to think directly in English rather than translating word by word.',
+        reflection:
+          'It really helps me organize my thoughts in English and use idioms more naturally. Combining AI practice with real conversations with friends is honestly the best way to level up speaking skills.',
+      },
+    ];
+
+    let activeLessonId = '01';
+    const tabsContainer = document.getElementById('tabsContainer');
+    const lessonContent = document.getElementById('lessonContent');
+
+    function renderTabs() {
+      tabsContainer.innerHTML = lessons
+        .map((lesson) => {
+          const isActive = lesson.id === activeLessonId;
+          return `
+            <button
+              type="button"
+              role="tab"
+              aria-selected="${isActive}"
+              data-id="${lesson.id}"
+              class="px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold transition-colors cursor-pointer ${
+                isActive
+                  ? 'bg-pinkBubbleSoft text-pinkDeep underline decoration-chatterGreen decoration-2 underline-offset-4'
+                  : 'bg-white/70 text-pinkText hover:bg-pinkBubbleSoft/80'
+              }"
+            >
+              ${lesson.tabLabel}
+            </button>
+          `;
+        })
+        .join('');
+
+      tabsContainer.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeLessonId = btn.getAttribute('data-id');
+          renderTabs();
+          renderLesson();
+        });
+      });
+    }
+
+    function renderLesson() {
+      const lesson = lessons.find((l) => l.id === activeLessonId);
+      if (!lesson) return;
+
+      let detailsHtml = '';
+
+      if (lesson.type === 'standard') {
+        detailsHtml = `
+          <div class="mt-8 mb-7 text-center">
+            <h4 class="text-sm sm:text-base font-bold text-pinkText mb-3">
+              ${lesson.sectionTitle}
+            </h4>
+            <div class="w-full max-w-[560px] mx-auto bg-pinkHot text-white text-xs sm:text-sm font-semibold px-5 py-2.5 rounded-full">
+              ${lesson.formula}
+            </div>
+            <p class="text-[11px] sm:text-xs text-pinkText/90 max-w-[520px] mx-auto mt-2.5 leading-relaxed">
+              ${lesson.formulaNote}
+            </p>
+          </div>
+
+          <div class="mt-8">
+            <h4 class="text-sm sm:text-base font-bold text-pinkText text-center mb-6">
+              Essential Vocabulary & Expressions
+            </h4>
+            <div class="space-y-7">
+              ${lesson.vocabs
+                .map((v) => {
+                  const isRight = v.align === 'right';
+                  return `
+                    <div class="flex ${isRight ? 'justify-end' : 'justify-start'}">
+                      <div class="w-full sm:w-[78%] ${
+                        isRight ? 'tail-br text-right' : 'tail-bl text-left'
+                      } bg-pinkBubbleSoft rounded-[1.5rem] px-5 py-4">
+                        <p class="font-bold text-pinkDeep text-sm leading-tight">${v.word}</p>
+                        <p class="text-[11px] italic text-chatterGreenAlt font-medium mb-1">${v.ipa}</p>
+                        <p class="text-xs text-pinkText leading-snug mb-1">${v.def}</p>
+                        <p class="text-[11px] italic text-pinkDeep">Ex: ${v.ex}</p>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        detailsHtml = `
+          <div class="mt-7 bg-pinkBubbleSoft/70 rounded-[1.5rem] p-5 sm:p-6 space-y-4">
+            ${lesson.groups
+              .map((g) => {
+                if (g.items) {
+                  return `
+                    <div>
+                      <h4 class="font-bold text-pinkDeep text-xs sm:text-sm mb-1.5">${g.title}</h4>
+                      <ul class="list-disc list-inside text-xs sm:text-[13px] text-pinkText space-y-1 pl-1">
+                        ${g.items.map((item) => `<li>${item}</li>`).join('')}
+                      </ul>
+                    </div>
+                  `;
+                }
+                return `
+                  <div>
+                    <h4 class="font-bold text-pinkDeep text-xs sm:text-sm mb-2">${g.title}</h4>
+                    <div class="space-y-3 pl-2">
+                      ${g.subgroups
+                        .map(
+                          (sg) => `
+                          <div>
+                            <p class="text-xs font-bold text-pinkText mb-1">${sg.label}</p>
+                            <ul class="list-disc list-inside text-xs sm:text-[13px] text-pinkText space-y-0.5 pl-2">
+                              ${sg.items.map((item) => `<li>${item}</li>`).join('')}
+                            </ul>
+                          </div>
+                        `
+                        )
+                        .join('')}
+                    </div>
+                  </div>
+                `;
+              })
+              .join('')}
+            <div class="bg-pinkBubbleSoft rounded-xl px-4 py-3 text-xs text-pinkText">
+              <span class="font-bold text-chatterGreenAlt">note:</span> ${lesson.note}
+            </div>
+          </div>
+        `;
+      }
+
+      lessonContent.innerHTML = `
+        <div class="tab-fade">
+          <div class="tail-br bg-pinkBubbleSoft rounded-[1.6rem] px-5 py-5 sm:px-7 sm:py-6">
+            <h3 class="text-lg sm:text-xl font-bold text-pinkText mb-2">
+              ${lesson.heading}
+            </h3>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-pinkText mb-3">
+              ${lesson.description}
+            </p>
+            <p class="text-xs sm:text-[13px] leading-relaxed text-pinkText">
+              <span class="font-bold text-chatterGreenAlt">When to use it?</span> ${lesson.whenToUse}
+            </p>
+          </div>
+
+          ${detailsHtml}
+
+          <!-- Hot-pink Example convo banner with direct Google Drive link -->
+          <div class="mt-10">
+            <div class="tail-bl w-full bg-pinkHot text-white rounded-[1.5rem] px-6 py-4 text-left">
+              <p class="text-[11px] font-medium text-white/90 leading-tight mb-0.5">
+                Example convo:
+              </p>
+              <a
+                href="${lesson.convoUrl}"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="font-semibold text-sm sm:text-base text-white hover:underline underline-offset-4 transition-all inline-block"
+              >
+                ${lesson.convoLinkText}
+              </a>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderJourneyCards() {
+      const journeyGrid = document.getElementById('journeyGrid');
+      journeyGrid.innerHTML = members
+        .map(
+          (m, idx) => `
+          <button
+            type="button"
+            data-idx="${idx}"
+            class="${m.tail} ${m.tilt} hover:rotate-0 transition-transform bg-pinkBubbleSoft rounded-[1.6rem] px-5 py-5 text-left cursor-pointer"
+          >
+            <p class="font-bold text-pinkDeep text-sm leading-tight">
+              ${m.name}
+            </p>
+            <p class="text-[11px] font-semibold text-chatterGreenAlt mt-0.5 mb-2.5">
+              NIM: ${m.nim} | ${m.app}
+            </p>
+            <div class="bg-white/75 rounded-xl px-3.5 py-2.5 text-xs italic text-pinkText">
+              ${m.quote}
+            </div>
+          </button>
+        `
+        )
+        .join('');
+
+      journeyGrid.querySelectorAll('button').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          openJourneyModal(members[Number(btn.getAttribute('data-idx'))]);
+        });
+      });
+    }
+
+    // Modal handlers
+    const journeyModal = document.getElementById('journeyModal');
+    const journeyModalContent = document.getElementById('journeyModalContent');
+
+    function openJourneyModal(member) {
+      journeyModalContent.innerHTML = `
+        <div class="mb-5 pr-8">
+          <h3 class="font-bold text-pinkDeep text-lg leading-tight">${member.name}</h3>
+          <p class="text-xs font-semibold text-chatterGreenAlt mt-0.5">NIM: ${member.nim} | ${member.app}</p>
+        </div>
+
+        <div class="space-y-6">
+          <div class="tail-br bg-pinkBubbleSoft rounded-[1.4rem] p-4 sm:p-5">
+            <h4 class="font-bold text-chatterGreenAlt text-xs mb-1.5">Personal Experience</h4>
+            <p class="text-xs leading-relaxed text-pinkText">${member.experience}</p>
+          </div>
+
+          <div class="tail-bl bg-pinkBubbleSoft rounded-[1.4rem] p-4 sm:p-5">
+            <h4 class="font-bold text-chatterGreenAlt text-xs mb-1.5">Final Reflection</h4>
+            <p class="text-xs leading-relaxed text-pinkText">${member.reflection}</p>
+          </div>
+        </div>
+      `;
+      journeyModal.classList.remove('hidden');
+      journeyModal.classList.add('flex');
+    }
+
+    const loginModal = document.getElementById('loginModal');
+    const loginForm = document.getElementById('loginForm');
+    const loginFeedback = document.getElementById('loginFeedback');
+
+    function closeModal(modal) {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.getElementById('closeJourneyModal').addEventListener('click', () => closeModal(journeyModal));
+    document.getElementById('closeLoginModal').addEventListener('click', () => closeModal(loginModal));
+    document.getElementById('openLoginBtn').addEventListener('click', () => {
+      loginFeedback.classList.add('hidden');
+      loginModal.classList.remove('hidden');
+      loginModal.classList.add('flex');
+    });
+
+    [journeyModal, loginModal].forEach((modal) => {
+      modal.addEventListener('click', (e) => {
+        if (e.target === modal) closeModal(modal);
+      });
+    });
+
+    loginForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginFeedback.textContent = 'Login successful!';
+      loginFeedback.classList.remove('hidden');
+      setTimeout(() => {
+        closeModal(loginModal);
+        loginForm.reset();
+      }, 1000);
+    });
+
+    renderTabs();
+    renderLesson();
+    renderJourneyCards();
+  </script>
+</body>
+</html>
