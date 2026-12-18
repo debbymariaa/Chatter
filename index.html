@@ -99,31 +99,33 @@
 </head>
 <body class="bg-graph-grid text-pinkText font-sans antialiased">
 
-  <!-- Centered clean flat Figma frame container -->
-  <div class="w-full max-w-[820px] mx-auto min-h-screen flex flex-col">
+  <!-- Full-width wrapper (edge-to-edge) -->
+  <div class="w-full min-h-screen flex flex-col">
 
     <!-- ================= 1. STICKY MINIMAL TOP BAR ================= -->
-    <header class="sticky top-0 z-40 w-full px-5 sm:px-8 py-4 flex items-center justify-between border-b border-pinkGridLine bg-figmaWhiteGrid/95 backdrop-blur-sm">
-      <a href="#top" class="font-bold text-chatterGreen text-lg sm:text-xl tracking-tight">
-        Chatter
-      </a>
-      <button
-        id="openLoginBtn"
-        type="button"
-        class="text-pinkText text-xs sm:text-sm font-semibold hover:underline cursor-pointer"
-      >
-        Login
-      </button>
+    <header class="sticky top-0 z-40 w-full border-b border-pinkGridLine bg-figmaWhiteGrid/95 backdrop-blur-sm">
+      <div class="max-w-[960px] mx-auto px-5 sm:px-8 py-4 flex items-center justify-between">
+        <a href="#top" class="font-bold text-chatterGreen text-lg sm:text-xl tracking-tight">
+          Chatter
+        </a>
+        <button
+          id="openLoginBtn"
+          type="button"
+          class="text-pinkText text-xs sm:text-sm font-semibold hover:underline cursor-pointer"
+        >
+          Login
+        </button>
+      </div>
     </header>
 
-    <!-- ================= 2. HERO SECTION (#FFFBFD graph-grid) ================= -->
-    <section id="top" class="bg-graph-grid px-5 sm:px-8 pt-12 pb-16 sm:pt-16 sm:pb-20 relative">
-      <div class="relative max-w-[700px] mx-auto">
+    <!-- ================= 2. HERO SECTION (#FFFBFD graph-grid, FULL WIDTH) ================= -->
+    <section id="top" class="w-full bg-graph-grid px-5 sm:px-8 pt-12 pb-16 sm:pt-20 sm:pb-24 relative">
+      <div class="relative max-w-[820px] mx-auto">
 
         <!-- Single seamless flat inline SVG speech bubble overlapping behind the right side / '!' of 'Chatter!' -->
         <div
           aria-hidden="true"
-          class="absolute right-0 sm:right-2 -top-4 sm:-top-8 w-[190px] sm:w-[280px] h-auto z-0 pointer-events-none select-none"
+          class="absolute right-0 sm:right-2 -top-4 sm:-top-8 w-[190px] sm:w-[290px] h-auto z-0 pointer-events-none select-none"
         >
           <svg
             viewBox="0 0 280 200"
@@ -131,12 +133,10 @@
             xmlns="http://www.w3.org/2000/svg"
             class="w-full h-auto block"
           >
-            <!-- Continuous rounded speech bubble path with seamlessly merged bottom-right tail -->
             <path
               d="M44 0H236C260.301 0 280 19.6995 280 44V132V196C280 199.139 276.433 200.945 273.9 199.092L224.2 162.7C220.682 160.125 216.434 158.737 212.075 158.737H44C19.6995 158.737 0 139.038 0 114.737V44C0 19.6995 19.6995 0 44 0Z"
               fill="#FBC2D4"
             />
-            <!-- Three centered dots -->
             <circle cx="104" cy="79.5" r="13" fill="#F589AE" />
             <circle cx="140" cy="79.5" r="13" fill="#F589AE" />
             <circle cx="176" cy="79.5" r="13" fill="#F589AE" />
@@ -144,9 +144,9 @@
         </div>
 
         <!-- Foreground Text (z-10 so 'Chatter!' stays crisp in front of the bubble) -->
-        <div class="relative z-10 max-w-[460px] pt-6 sm:pt-8">
+        <div class="relative z-10 max-w-[490px] pt-6 sm:pt-8">
           <p class="text-pinkText text-xs sm:text-sm font-medium mb-1">Welcome to</p>
-          <h1 class="text-5xl sm:text-[68px] font-extrabold text-chatterGreen leading-none tracking-tight mb-5 -rotate-1 origin-left whitespace-nowrap">
+          <h1 class="text-5xl sm:text-[72px] font-extrabold text-chatterGreen leading-none tracking-tight mb-5 -rotate-1 origin-left whitespace-nowrap">
             Chatter!
           </h1>
           <p class="text-pinkText text-xs sm:text-[13px] leading-relaxed mb-6">
@@ -162,9 +162,9 @@
       </div>
     </section>
 
-    <!-- ================= 3. LEARNING MODULE SECTION (#FDE4EC solid blush) ================= -->
-    <main id="learn-section" class="bg-solid-blush px-5 sm:px-8 py-12 sm:py-14 flex-1">
-      <div class="max-w-[700px] mx-auto">
+    <!-- ================= 3. LEARNING MODULE SECTION (#FDE4EC solid blush, FULL WIDTH) ================= -->
+    <main id="learn-section" class="w-full bg-solid-blush px-5 sm:px-8 py-14 sm:py-16 flex-1">
+      <div class="max-w-[820px] mx-auto">
         <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-left leading-tight mb-6">
           What do you wanna learn<br />today?
         </h2>
@@ -186,24 +186,24 @@
       </div>
     </main>
 
-    <!-- ================= 4. OUR AI JOURNEY! SECTION (#FFFBFD graph-grid) ================= -->
-    <section id="ai-journey" class="bg-graph-grid px-5 sm:px-8 py-14 sm:py-16">
-      <div class="max-w-[700px] mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-center mb-10">
+    <!-- ================= 4. OUR AI JOURNEY! SECTION (#FFFBFD graph-grid, FULL WIDTH) ================= -->
+    <section id="ai-journey" class="w-full bg-graph-grid px-5 sm:px-8 py-16 sm:py-20">
+      <div class="max-w-[820px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-center mb-12">
           Our AI Journey!
         </h2>
 
         <!-- 2x2 Grid of Slightly Tilted Flat Speech Bubble Cards -->
-        <div id="journeyGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-7 sm:gap-9 max-w-[660px] mx-auto">
+        <div id="journeyGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-10 max-w-[740px] mx-auto">
           <!-- Injected by JS -->
         </div>
       </div>
     </section>
 
-    <!-- ================= 5. TIPS & AI APPS TUTORIAL! SECTION (#FDE4EC solid blush) ================= -->
-    <section id="tips-section" class="bg-solid-blush px-5 sm:px-8 py-14 sm:py-16">
-      <div class="max-w-[660px] mx-auto">
-        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-center mb-10">
+    <!-- ================= 5. TIPS & AI APPS TUTORIAL! SECTION (#FDE4EC solid blush, FULL WIDTH) ================= -->
+    <section id="tips-section" class="w-full bg-solid-blush px-5 sm:px-8 py-16 sm:py-20">
+      <div class="max-w-[740px] mx-auto">
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-chatterGreen text-center mb-12">
           Tips & AI Apps Tutorial!
         </h2>
 
@@ -236,8 +236,8 @@
       </div>
     </section>
 
-    <!-- ================= 6. CLEAN FLAT FOOTER ================= -->
-    <footer class="bg-graph-grid py-6 text-center border-t border-pinkGridLine">
+    <!-- ================= 6. CLEAN FLAT FOOTER (FULL WIDTH) ================= -->
+    <footer class="w-full bg-graph-grid py-6 text-center border-t border-pinkGridLine">
       <p class="font-bold text-chatterGreen text-sm">Chatter!</p>
     </footer>
   </div>
@@ -452,21 +452,21 @@
           {
             align: 'right',
             word: 'According to',
-            ipa: '/ˈəˈkôrdiNG to͞o/',
+            ipa: '/əˈkɔːrdɪŋ tuː/',
             def: 'Used to introduce information from a news source.',
             ex: 'According to the article, the event took place on Monday.',
           },
           {
             align: 'left',
             word: 'Reported that',
-            ipa: '/ˈrəˈpôrdəd T͟Hat/',
+            ipa: '/rɪˈpɔːrtɪd ðæt/',
             def: 'Used to explain what a person or news outlet said.',
-            ex: "The newspaper reported that several students joined the campaign.",
+            ex: 'The newspaper reported that several students joined the campaign.',
           },
           {
             align: 'right',
             word: 'Take place',
-            ipa: '/tāk plās/',
+            ipa: '/teɪk pleɪs/',
             def: 'Means to happen or occur.',
             ex: 'The festival took place in the city center last weekend.',
           },
@@ -487,7 +487,7 @@
         experience:
           'Personally the usage of AI especially ChatGPT as my speaking buddy has helped me a lot, it helped me express my ideas in English and practice making conversations. Also because i prompt it to gives feedback at the end, I can actually improves my english speaking skills and expand my vocabulary. Overtime, i become more confident speaking in english because of the amount of practices i had with ChatGPT.',
         reflection:
-          'Using AI apps has made me feel much more comfortable and confident speaking English, even though I still make some mistakes. I still need to improve my grammar, pronunciation, and vocabulary, as I often struggle to find the right words to turn my thoughts into English sentences. Thanks to the feedback I received, I now know what to work on, and I hope regular practice will help me speak more fluently and naturally..',
+          'Using AI apps has made me feel much more comfortable and confident speaking English, even though I still make some mistakes. I still need to improve my grammar, pronunciation, and vocabulary, as I often struggle to find the right words to turn my thoughts into English sentences. Thanks to the feedback I received, I now know what to work on, and I hope regular practice will help me speak more fluently and naturally.',
       },
       {
         name: 'Kanaya Evelyna Kumara',
@@ -509,7 +509,7 @@
         tail: 'tail-br',
         quote: '"My personal experience using AI, especially..."',
         experience:
-          'My personal experience using AI, especially ChatGPT, to improve my speaking skills has been quite positive. It's really helpful because I can practice speaking interactively and get feedback. I also enjoy seeing my results and learning progress. Over time, I feel like I can become more familiar and confident with speaking English." Results and Learning Progress: More opportunities to practice English. Improved speaking confidence. More familiar with English conversations. Interactive and enjoyable learning experience.',
+          "My personal experience using AI, especially ChatGPT, to improve my speaking skills has been quite positive. It's really helpful because I can practice speaking interactively and get feedback. I also enjoy seeing my results and learning progress. Over time, I feel like I can become more familiar and confident with speaking English. Results and Learning Progress: More opportunities to practice English. Improved speaking confidence. More familiar with English conversations. Interactive and enjoyable learning experience.",
         reflection:
           'I learned that AI can be a helpful tool for improving my English speaking skills. I learned new vocabulary, how to express my thoughts more clearly, and how to build confidence when speaking English. I also learned that practicing consistently is important to improve my communication skills.',
       },
@@ -521,7 +521,7 @@
         tail: 'tail-bl',
         quote: '"Using ChatGPT for assigment in Conversation..."',
         experience:
-          'Using ChatGPT for assigment in Conversation class has helped me a lot, especially when I don't know how to express my ideas in English. I can discuss assignments, learn new expressions, and practice making conversations. AI also helps me correct my mistakes and gives feedback at the end, so I know what I need to improve. Sometimes I still need time to understand and choose the right words, but AI makes the learning process easier and helps me become more confident in using English.',
+          "Using ChatGPT for assigment in Conversation class has helped me a lot, especially when I don't know how to express my ideas in English. I can discuss assignments, learn new expressions, and practice making conversations. AI also helps me correct my mistakes and gives feedback at the end, so I know what I need to improve. Sometimes I still need time to understand and choose the right words, but AI makes the learning process easier and helps me become more confident in using English.",
         reflection:
           'I learned how to express my thoughts in English, use different expressions in conversations, and respond to different situations, such as making and responding to complaints. I also learned how to choose the right words and improve my sentences. Through the assignments and practice, I understand better how to communicate in English.',
       },
@@ -712,30 +712,28 @@
 
       journeyGrid.querySelectorAll('button').forEach((btn) => {
         btn.addEventListener('click', () => {
-          openJourneyModal(members[Number(btn.getAttribute('data-idx'))]);
+          const idx = Number(btn.getAttribute('data-idx'));
+          openJourneyModal(members[idx]);
         });
       });
     }
 
-    // Modal handlers
     const journeyModal = document.getElementById('journeyModal');
     const journeyModalContent = document.getElementById('journeyModalContent');
 
     function openJourneyModal(member) {
       journeyModalContent.innerHTML = `
-        <div class="mb-5 pr-8">
-          <h3 class="font-bold text-pinkDeep text-lg leading-tight">${member.name}</h3>
-          <p class="text-xs font-semibold text-chatterGreenAlt mt-0.5">NIM: ${member.nim} | ${member.app}</p>
-        </div>
-
-        <div class="space-y-6">
-          <div class="tail-br bg-pinkBubbleSoft rounded-[1.4rem] p-4 sm:p-5">
-            <h4 class="font-bold text-chatterGreenAlt text-xs mb-1.5">Personal Experience</h4>
+        <h3 class="text-lg font-bold text-pinkDeep leading-tight pr-6">${member.name}</h3>
+        <p class="text-xs font-semibold text-chatterGreenAlt mt-1 mb-4">
+          NIM: ${member.nim} | ${member.app}
+        </p>
+        <div class="space-y-4">
+          <div class="bg-pinkBubbleSoft rounded-2xl p-4">
+            <h4 class="text-xs font-bold text-pinkDeep mb-1.5">Personal Experience</h4>
             <p class="text-xs leading-relaxed text-pinkText">${member.experience}</p>
           </div>
-
-          <div class="tail-bl bg-pinkBubbleSoft rounded-[1.4rem] p-4 sm:p-5">
-            <h4 class="font-bold text-chatterGreenAlt text-xs mb-1.5">Final Reflection</h4>
+          <div class="bg-figmaBlushSection rounded-2xl p-4">
+            <h4 class="text-xs font-bold text-chatterGreenAlt mb-1.5">Final Reflection</h4>
             <p class="text-xs leading-relaxed text-pinkText">${member.reflection}</p>
           </div>
         </div>
@@ -744,39 +742,53 @@
       journeyModal.classList.add('flex');
     }
 
+    document.getElementById('closeJourneyModal').addEventListener('click', () => {
+      journeyModal.classList.add('hidden');
+      journeyModal.classList.remove('flex');
+    });
+
+    journeyModal.addEventListener('click', (e) => {
+      if (e.target === journeyModal) {
+        journeyModal.classList.add('hidden');
+        journeyModal.classList.remove('flex');
+      }
+    });
+
+    // Login modal
     const loginModal = document.getElementById('loginModal');
     const loginForm = document.getElementById('loginForm');
     const loginFeedback = document.getElementById('loginFeedback');
 
-    function closeModal(modal) {
-      modal.classList.add('hidden');
-      modal.classList.remove('flex');
-    }
-
-    document.getElementById('closeJourneyModal').addEventListener('click', () => closeModal(journeyModal));
-    document.getElementById('closeLoginModal').addEventListener('click', () => closeModal(loginModal));
     document.getElementById('openLoginBtn').addEventListener('click', () => {
       loginFeedback.classList.add('hidden');
       loginModal.classList.remove('hidden');
       loginModal.classList.add('flex');
     });
 
-    [journeyModal, loginModal].forEach((modal) => {
-      modal.addEventListener('click', (e) => {
-        if (e.target === modal) closeModal(modal);
-      });
+    document.getElementById('closeLoginModal').addEventListener('click', () => {
+      loginModal.classList.add('hidden');
+      loginModal.classList.remove('flex');
+    });
+
+    loginModal.addEventListener('click', (e) => {
+      if (e.target === loginModal) {
+        loginModal.classList.add('hidden');
+        loginModal.classList.remove('flex');
+      }
     });
 
     loginForm.addEventListener('submit', (e) => {
       e.preventDefault();
-      loginFeedback.textContent = 'Login successful!';
+      loginFeedback.textContent = 'Logged in successfully!';
       loginFeedback.classList.remove('hidden');
       setTimeout(() => {
-        closeModal(loginModal);
+        loginModal.classList.add('hidden');
+        loginModal.classList.remove('flex');
         loginForm.reset();
-      }, 1000);
+      }, 900);
     });
 
+    // Initial render
     renderTabs();
     renderLesson();
     renderJourneyCards();
